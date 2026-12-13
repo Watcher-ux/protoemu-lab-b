@@ -1,56 +1,59 @@
 # Tiny Tapeout project information
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
+  title:        "protoemu lab-b: shared-image protocol engines with edge tracking"
+  author:       "Ansh Choubey"
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
+  description:  "Two programmable protocol engines (talk, listen or check from one program) sharing one program image"
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  clock_hz:     50000000 # Clock frequency in Hz (matches CLOCK_PERIOD 20 ns in src/config.json)
 
   # How many tiles your design occupies? A single tile is about 202x155 uM.
-  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2, 8x2, 3x4, 4x4, 5x4, 6x4 or 8x4
+  tiles: "8x4"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2, 8x2, 3x4, 4x4, 5x4, 6x4 or 8x4
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
+  top_module:  "tt_um_watcher_protoemu_b"
 
   # List your project's source files here.
   # Source files must be in ./src and you must list each source file separately, one per line.
   # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
     - "project.v"
+    - "protoemu_spi.v"
+    - "protoemu_cluster.v"
+    - "protoemu_engine.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  ui[0]: "SCK (host SPI)"
+  ui[1]: "CS_n (host SPI)"
+  ui[2]: "MOSI (host SPI)"
+  ui[3]: "unused"
+  ui[4]: "sniff lane 0"
+  ui[5]: "sniff lane 1"
+  ui[6]: "sniff lane 2"
+  ui[7]: "sniff lane 3"
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "MISO (host SPI)"
+  uo[1]: "engine 0 error"
+  uo[2]: "engine 1 error"
+  uo[3]: "halted"
+  uo[4]: "loopback lane 0"
+  uo[5]: "loopback lane 1"
+  uo[6]: "loopback lane 2"
+  uo[7]: "loopback lane 3"
 
   # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
+  uio[0]: "engine 0 lane 0"
+  uio[1]: "engine 0 lane 1"
+  uio[2]: "engine 0 lane 2"
+  uio[3]: "engine 0 lane 3"
+  uio[4]: "engine 1 lane 0"
+  uio[5]: "engine 1 lane 1"
+  uio[6]: "engine 1 lane 2"
+  uio[7]: "engine 1 lane 3"
 
 # Do not change!
 yaml_version: 6
